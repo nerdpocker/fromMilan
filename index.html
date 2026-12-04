@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Selamat Natal!</title>
+<title>Merry Christmas!</title>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b1226;--bg2:#15244a;--ink:#eaf0fa;--mute:#9fb0cc;--amber:#ffb347;--berry:#e0506b;--pine:#1f5a49;
@@ -16,6 +15,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:1.2rem;line-height:1.6;overflow-x:hidden}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 [contenteditable]{outline:none;border-bottom:1px dashed rgba(255,179,71,.5);cursor:text}
+/* HERO: kaca berembun */
 .hero{position:relative;height:100vh;height:100svh;overflow:hidden}
 .scene{position:absolute;inset:0;width:100%;height:100%}
 .words{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px 14vh}
@@ -37,6 +37,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cormorant Garam
 #frost.gone{opacity:0;pointer-events:none}
 .skip{position:absolute;z-index:4;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:6px 18px;font:inherit;font-size:1rem;cursor:pointer;transition:opacity .6s}
 .skip.hide{opacity:0;pointer-events:none}
+/* POHON */
 .wrap{max-width:560px;margin:0 auto;padding:0 22px}
 section.tree{padding:70px 0 30px;background:linear-gradient(var(--bg),var(--bg2) 40%,var(--bg))}
 h2{font-style:italic;font-weight:600;font-size:2rem;text-align:center;margin:0 0 .1em}
@@ -54,6 +55,7 @@ svg.t,svg.t *{-webkit-tap-highlight-color:transparent;outline:none;user-select:n
 .card b{display:block;font-family:Caveat,cursive;font-size:1.5rem;color:var(--amber);font-weight:500}
 .card p{margin:.2em 0 0;font-size:1.25rem}
 .prog{text-align:center;color:var(--mute);font-size:1rem;margin-top:12px}
+/* SURAT */
 #letterSec{padding:40px 0 90px;text-align:center}
 .lock{color:var(--mute);border:1px dashed rgba(255,255,255,.25);border-radius:14px;padding:26px}
 #open{display:none}
@@ -97,6 +99,7 @@ svg.t,svg.t *{-webkit-tap-highlight-color:transparent;outline:none;user-select:n
 #key{transform-box:fill-box;transform-origin:center}
 #key.on{animation:wind 1.2s ease-in-out infinite}
 @keyframes wind{50%{transform:scaleY(.15)}}
+/* satu layar per tahap, tanpa scroll */
 html,body{height:100%;overflow:hidden}
 footer{display:none}
 .hero,section.tree,#letterSec{position:fixed;inset:0;height:auto;opacity:0;visibility:hidden;pointer-events:none;transform:scale(.97);transition:opacity .7s,transform .7s,visibility 0s .7s}
@@ -119,6 +122,7 @@ h2{font-size:1.7rem}
 .nx{display:none;position:fixed;z-index:6;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:99px;padding:9px 22px;font:inherit;font-size:1.1rem;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;animation:nxin .6s both}
 .nx.show{display:block}
 @keyframes nxin{from{opacity:0;transform:translateX(-50%) translateY(14px)}to{opacity:1;transform:translateX(-50%)}}
+/* tombol: jelas terlihat & tidak terlalu ke bawah */
 .skip,.nx{background:rgba(11,18,38,.94);color:#fff;border:1px solid var(--amber);border-radius:99px;padding:11px 26px;font:inherit;font-size:1.15rem;font-weight:600;box-shadow:0 6px 22px rgba(0,0,0,.45),0 0 18px rgba(255,179,71,.35)}
 .skip{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .nx{position:static;transform:none;margin:14px auto 0;width:max-content;animation:nx2 .6s both}
@@ -177,7 +181,7 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
     <rect x="175" y="498" width="30" height="26" rx="2" fill="#ffd27a"/><rect x="175" y="498" width="30" height="26" rx="2" fill="none" stroke="#5b2a2e" stroke-width="2"/>
   </svg>
   <div class="words" id="words">
-    <small>untuk <span contenteditable="true" spellcheck="false" id="n1"></span></small>
+    <small>To <span contenteditable="true" spellcheck="false" id="n1"></span></small>
     <h1><span class="l1">Merry</span><span class="l2">Christmas</span></h1>
     <svg class="holly" viewBox="0 0 220 44" aria-hidden="true">
       <path d="M8 22H50M170 22H212" stroke="#ffcf63" stroke-width="1.3" stroke-linecap="round"/>
@@ -236,7 +240,7 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
     <button class="nx show" id="toGift" data-t="toGiftBtn"></button>
     <div class="vouch">
       <p class="hint" id="gh" data-t="giftHint"></p>
-      <svg class="gsv" id="gsv" viewBox="0 0 220 215" role="button" tabindex="0" aria-label="Tahan pita untuk membuka hadiah">
+      <svg class="gsv" id="gsv" viewBox="0 0 220 215" role="button" tabindex="0" aria-label="Hold to open the gift">
         <defs>
           <linearGradient id="gf" x1="0" x2="1"><stop offset="0" stop-color="#e2475f"/><stop offset="1" stop-color="#a82541"/></linearGradient>
           <linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#8a1c34"/><stop offset="1" stop-color="#5f1124"/></linearGradient>
@@ -264,7 +268,7 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
       </svg>
       <div class="bar"><i id="bi"></i></div>
       <div class="globe" id="jar">
-        <svg id="gb" viewBox="0 0 260 305" role="button" tabindex="0" aria-label="Bola salju musik. Goyangkan atau ketuk untuk memainkan musik.">
+        <svg id="gb" viewBox="0 0 260 305" role="button" tabindex="0" aria-label="Music box snow globe. Shake it or tap to play music.">
           <defs>
             <clipPath id="gc"><circle cx="130" cy="125" r="98"/></clipPath>
             <radialGradient id="gin" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#2f5296"/><stop offset="1" stop-color="#0b1633"/></radialGradient>
@@ -295,40 +299,43 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
     </div>
   </div>
 </div></section>
-<footer>Dibuat dengan hangat oleh Milan <span id="yr"></span></footer>
+<footer>Made with love · Hibbie <span id="yr"></span></footer>
 
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  /* ================= EDIT YOUR WORDS HERE ================= */
+  /* ================= EDIT YOUR WORDS HERE =================
+     Everything the page says lives in this one block.
+     Use <br> for a line break. Keep the quotes and commas.
+     Keep exactly 6 ornaments. {n} in "progress" is the counter. */
   var TEXT={
-    toName:"Nama temanmu",
+    toName:"Milan's close friend",
     fromName:"Milan",
-    wish:"Aku menyiapkan sesuatu yang sederhana untukmu.<br>Semoga kamu menyukainya.",
-    frostHint:"Coba usap layarnya",
+    wish:"Just a little something for you.<br>Hope it makes you smile.",
+    frostHint:"Usap layar untuk membuka pesan",
     skipBtn:"✦",
-    keepGoing:"Lanjutkan",
-    treeTitle:"Pohon kecil untukmu",
-    treeHint:"Coba nyalakan semua hiasannya. Ada beberapa hal yang ingin aku sampaikan.",
-    treeStart:"Coba pilih salah satu hiasan...",
-    progress:"{n} dari 6 menyala",
-    allLit:"Semuanya sudah menyala",
-    toLetterBtn:"Buka suratnya",
-    lockText:"Ada surat kecil untukmu di sini. Nyalakan semua hiasannya dulu, ya.",
-    letterHi:"Hai",
-    letter1:"Selamat Natal! Senang rasanya bisa mengenal dan berteman denganmu. Di antara banyak hal yang terjadi sepanjang tahun ini, aku bersyukur karena ada kesempatan untuk berbagi cerita, tawa, dan berbagai hal sederhana bersamamu. Mungkin aku nggak selalu mengatakannya, tapi aku benar-benar menghargai pertemanan ini dan kehadiranmu.",
-    letter2:"Semoga Natal kali ini membawa banyak kebahagiaan untukmu. Semoga hal-hal baik selalu menemukan jalannya ke hidupmu, segala yang sedang kamu usahakan diberi kemudahan, dan kamu selalu punya alasan untuk tersenyum. Terima kasih sudah menjadi teman yang menyenangkan. Semoga tahun depan dipenuhi lebih banyak cerita baik dan hal-hal yang membuatmu bahagia. Selamat Natal!",
-    signoff:"Salam hangat,",
-    toGiftBtn:"Tunggu, masih ada satu lagi",
-    giftHint:"Ada hadiah kecil untukmu. Tahan pitanya sampai terbuka.",
-    globeHint:"Sebuah snow globe! Coba goyangkan, lalu ketuk untuk memainkan musik Natal. Ketuk lagi untuk menghentikannya.",
+    keepGoing:"keep going",
+    treeTitle:"Our little tree",
+    treeHint:"Tap every ornament. Each one is a reason you're my favorite friend.",
+    treeStart:"Go ahead, tap one…",
+    progress:"{n} of 6 lit",
+    allLit:"All lit",
+    toLetterBtn:"Open the letter",
+    lockText:"There's a little letter in here for you. Light up all the ornaments first.",
+    letterHi:"Hey",
+    letter1:"I just wanted to say that I'm really glad we became friends. You've made this year a little more fun, whether it's through random conversations, sharing memes, listening to each other's stories, or just being there whenever we need someone to talk to.",
+    letter2:"I hope we get to make more fun memories, have more random late-night talks, and keep laughing at the dumbest things together. Thanks for being such a good friend. I'm lucky to have you around.<br><br>Merry Christmas! Hope you have the loveliest holiday.",
+    signoff:"Always your friend,",
+    toGiftBtn:"Wait, there's more",
+    giftHint:"Got you a little something. Hold the ribbon till it comes undone.",
+    globeHint:"It's a snow globe! Shake it, then tap it for some Christmas music. Tap again to stop.",
     ornaments:[
-      ["Sebuah pertemanan","Senang rasanya bisa mengenalmu. Dari sekian banyak orang yang datang dan pergi, aku bersyukur kita punya kesempatan untuk berteman."],
-      ["Terima kasih","Terima kasih sudah menjadi teman yang baik. Hal-hal sederhana yang kamu lakukan mungkin terlihat biasa, tapi tetap punya arti."],
-      ["Cerita kita","Terima kasih untuk setiap obrolan, cerita random, dan hal-hal kecil yang pernah kita bagikan. Semuanya menjadi bagian menyenangkan dari tahun ini."],
-      ["Hal sederhana","Kadang, hal sederhana seperti bertukar cerita atau tertawa karena sesuatu yang nggak penting justru bisa membuat hari terasa lebih menyenangkan."],
-      ["Tetap jadi kamu","Semoga kamu selalu punya ruang untuk menjadi diri sendiri, tanpa harus merasa perlu menjadi orang lain demi siapa pun."],
-      ["Untuk tahun depan","Semoga tahun depan membawa lebih banyak cerita baik, kesempatan baru, dan kebahagiaan yang mungkin selama ini belum sempat kamu temukan."]
+      ["First chat","It felt so easy. We just started talking and never really stopped. I knew you were a keeper."],
+      ["Your messages","One text from you and my mood gets better. You always know when to send the perfect random meme."],
+      ["Partner in crime","Silly ideas are always better with you, even online. Somehow they turn into our best stories."],
+      ["You listen","You hear me out, even when I'm rambling at midnight. And you're honest with me in the kindest way."],
+      ["Never far","We might be miles apart, but it never feels that way. You're always just one message away."],
+      ["Just because","You check in out of nowhere, just to ask how I'm doing. Those little moments mean more than you know."]
     ]
   };
   /* ================= end of editable words ================= */
@@ -341,12 +348,15 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
   go(0);
   $("toLetter").onclick=function(){$("lock").style.display="none";$("open").classList.add("show");go(2)};
   $("toGift").onclick=function(){$("open").classList.add("gift")};
+  /* nama */
   var ids=["n1","n2","n3"],sv={};
+  
   ids.forEach(function(id){var el=$(id);if(sv[id])el.textContent=sv[id];
     el.addEventListener("input",function(){
       if(id==="n1")$("n2").textContent=el.textContent;if(id==="n2")$("n1").textContent=el.textContent;
       var o={};ids.forEach(function(k){o[k]=$(k).textContent});});});
 
+  /* salju + konfeti */
   var sc=$("snow"),sg=sc.getContext("2d"),F=[],P=[],W,H,calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   function rs(){W=sc.width=innerWidth;H=sc.height=innerHeight}rs();addEventListener("resize",rs);
   for(var i=0;i<(calm?25:80);i++)F.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.7,s:Math.random()*.8+.3,d:Math.random()*6});
@@ -357,6 +367,7 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
     P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.28;p.l--;sg.fillStyle=p.c;sg.globalAlpha=p.l/100;sg.fillRect(p.x,p.y,5,5);sg.globalAlpha=1});
     requestAnimationFrame(loop)})();
 
+  /* kaca berembun */
   var fc=$("frost"),g=fc.getContext("2d"),fw,fh,down=false,lx,ly,done=false,tm;
   function paint(){
     fw=fc.width=fc.clientWidth;fh=fc.height=fc.clientHeight;
@@ -382,7 +393,13 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
   $("skip").onclick=function(){if(!done){clearAll();return}go(1)};
   addEventListener("resize",function(){if(!done)paint()});
 
+  /* pohon + ornamen */
   var M=TEXT.ornaments;
+   
+   
+   
+   
+   
   var pts=[[150,88,"#e0506b"],[126,162,"#ffb347"],[178,180,"#6fa8ff"],[98,246,"#ffb347"],[160,238,"#e0506b"],[210,272,"#6fd1b4"]];
   var NS="http://www.w3.org/2000/svg",tr=$("tree"),opened={},cnt=0;
   var tg=$("tiers"),sd=7;function rnd(){sd=(sd*9301+49297)%233280;return sd/233280}
@@ -405,7 +422,7 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
       d.setAttribute("class","lt");d.style.animationDelay=(k*.27)+"s";
       d.innerHTML='<circle cx="'+x+'" cy="'+(y+2)+'" r="6" fill="'+col+'" opacity=".28"/><circle cx="'+x+'" cy="'+(y+2)+'" r="2.4" fill="'+col+'"/>';tr.appendChild(d)}});
   pts.forEach(function(p,i){
-    var gEl=document.createElementNS(NS,"g");gEl.setAttribute("class","orn pulse");gEl.setAttribute("tabindex","0");gEl.setAttribute("role","button");gEl.setAttribute("aria-label","Hiasan "+(i+1));
+    var gEl=document.createElementNS(NS,"g");gEl.setAttribute("class","orn pulse");gEl.setAttribute("tabindex","0");gEl.setAttribute("role","button");gEl.setAttribute("aria-label","Ornament "+(i+1));
     var X=p[0],Y=p[1],cc=p[2];gEl.innerHTML='<circle class="g" cx="'+X+'" cy="'+Y+'" r="22" fill="'+cc+'" opacity="0" style="filter:blur(8px)"/><circle class="p" cx="'+X+'" cy="'+Y+'" r="10" fill="'+cc+'" opacity="0"/><path d="M'+X+' '+(Y-20)+'V'+(Y-12)+'" stroke="#e5c06a" stroke-width="1.2"/><rect x="'+(X-3.5)+'" y="'+(Y-15)+'" width="7" height="5" rx="1.5" fill="#e5c06a"/><circle class="b" cx="'+X+'" cy="'+Y+'" r="12" fill="'+cc+'"/><path d="M'+(X-11.5)+' '+(Y+1)+'Q'+X+' '+(Y+7)+' '+(X+11.5)+' '+(Y+1)+'" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/><circle cx="'+X+'" cy="'+Y+'" r="12" fill="url(#sph)"/><circle cx="'+X+'" cy="'+Y+'" r="24" fill="transparent"/>';
     function go(){
       $("card").innerHTML="<b>"+M[i][0]+"</b><p>"+M[i][1]+"</p>";
@@ -429,6 +446,7 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
     var gbInit=false,AC,master,playing=false,endT,T0=0,nextT=0;
     var Fq={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46};
     var V=[["G4",1],["C5",1],["C5",.5],["D5",.5],["C5",.5],["B4",.5],["A4",1],["A4",1],["A4",1],["D5",1],["D5",.5],["E5",.5],["D5",.5],["C5",.5],["B4",1],["G4",1],["G4",1],["E5",1],["E5",.5],["F5",.5],["E5",.5],["D5",.5],["C5",1],["A4",1],["G4",.5],["G4",.5],["A4",1],["D5",1],["B4",1],["C5",3]];
+    
     function note(f,t,d){var o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),g2=AC.createGain();
       o.type="sine";o2.type="triangle";o.frequency.value=f;o2.frequency.value=f*4;g2.gain.value=.12;
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.4,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+Math.max(d*1.2,.7));
@@ -446,6 +464,7 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
     function playM(){var A=window.AudioContext||window.webkitAudioContext;if(!A)return;AC=AC||new A();if(AC.state==="suspended")AC.resume();
       var cp=AC.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=6;master=AC.createGain();master.gain.value=2.2;master.connect(cp);cp.connect(AC.destination);
       T0=AC.currentTime+.15;nextT=sched(T0);
+      
       playing=true;$("key").classList.add("on");clearTimeout(endT);endT=setInterval(loopM,500)}
     function startGlobe(){
       if(gbInit)return;gbInit=true;
